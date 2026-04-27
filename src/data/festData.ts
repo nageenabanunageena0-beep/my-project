@@ -6,6 +6,15 @@ export interface Guest {
   role: string;
 }
 
+export interface Registration {
+  id: string;
+  studentName: string;
+  guidername: string;
+  eventId: string;
+  eventType: "song" | "dance";
+  title: string;
+}
+
 export interface FestEvent {
   id: string;
   name: string;
@@ -93,4 +102,20 @@ export const pollOptions = [
   { id: "p3", label: "Bhangra Beats",          votes: 268, color: "from-yellow-500 to-amber-500" },
   { id: "p4", label: "K-Pop Dance Cover",      votes: 287, color: "from-purple-500 to-fuchsia-500" },
   { id: "p5", label: "Flamenco Fiesta",        votes: 187, color: "from-red-500 to-rose-500" },
+];
+
+// Sample registrations data for pre-fest display
+export const sampleRegistrations: Registration[] = [
+  { id: "r1", studentName: "Aarav Sharma", guidername: "Mrs. Priya Desai", eventId: "e5", eventType: "dance", title: "Bollywood Dreams" },
+  { id: "r2", studentName: "Ananya Iyer", guidername: "Mr. Vikram Sethi", eventId: "e3", eventType: "dance", title: "Garba Glory" },
+  { id: "r3", studentName: "Ravi Kumar", guidername: "Mrs. Sunita Nair", eventId: "e5", eventType: "song", title: "Baarish Ban Jaana" },
+  { id: "r4", studentName: "Diya Patel", guidername: "Mr. Rohan Gupta", eventId: "e8", eventType: "dance", title: "Bhangra Express" },
+  { id: "r5", studentName: "Nikhil Desai", guidername: "Mrs. Anjali Sharma", eventId: "e2", eventType: "dance", title: "Kathak Rhythm" },
+  { id: "r6", studentName: "Pooja Singh", guidername: "Dr. Meera Joshi", eventId: "e9", eventType: "dance", title: "Flamenco Passion" },
+  { id: "r7", studentName: "Arjun Verma", guidername: "Mr. Karan Singh", eventId: "e5", eventType: "song", title: "Tum Hi Ho" },
+  { id: "r8", studentName: "Divya Menon", guidername: "Mrs. Lakshmi Rao", eventId: "e7", eventType: "dance", title: "K-Pop Revolution" },
+  { id: "r9", studentName: "Yash Reddy", guidername: "Mr. Sanjay Kumar", eventId: "e3", eventType: "song", title: "Garba Song" },
+  { id: "r10", studentName: "Shreya Sharma", guidername: "Mrs. Kavita Shah", eventId: "e1", eventType: "dance", title: "Bharatanatyam Beauty" },
+  { id: "r11", studentName: "Advik Nair", guidername: "Mr. Rajesh Iyer", eventId: "e4", eventType: "dance", title: "Taiko Thunder" },
+  { id: "r12", studentName: "Neha Gupta", guidername: "Ms. Zola Adeyemi", eventId: "e6", eventType: "dance", title: "African Beat" },
 ];

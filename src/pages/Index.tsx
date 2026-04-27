@@ -1,8 +1,9 @@
 import { Layout } from "@/components/Layout";
 import { type EventStatus } from "@/data/festData";
+import { sampleRegistrations } from "@/data/festData";
 import { useEventStatuses, type LiveEvent } from "@/hooks/useEventStatuses";
 import { useFestMode } from "@/contexts/FestModeContext";
-import { Calendar, MapPin, Users, Clock, TrendingUp, Ticket, Vote, CheckCircle2, Radio, CalendarClock } from "lucide-react";
+import { Calendar, MapPin, Users, Clock, TrendingUp, Ticket, Vote, CheckCircle2, Radio, CalendarClock, Music, UserCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const statusStyles: Record<EventStatus, { badge: string; ring: string; label: string }> = {
@@ -74,6 +75,31 @@ const EventCard = ({ event, index, showRegister }: { event: LiveEvent; index: nu
   );
 };
 
+const RegistrationCard = ({ reg, index }: { reg: typeof sampleRegistrations[0]; index: number }) => (
+  <article
+    className="glass-strong rounded-2xl p-5 hover-lift animate-slide-up shadow-soft"
+    style={{ animationDelay: `${index * 60}ms` }}
+  >
+    <div className="flex items-start justify-between gap-3 mb-4">
+      <div>
+        <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
+          {reg.eventType === "song" ? "🎵 Song" : "💃 Dance"}
+        </p>
+        <h3 className="text-lg font-bold mt-1">{reg.title}</h3>
+      </div>
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-success/15 text-success border border-success/30">
+        <UserCheck className="h-3 w-3" />
+        Registered
+      </span>
+    </div>
+
+    <div className="space-y-2 text-sm text-muted-foreground">
+      <p className="flex items-center gap-2"><Users className="h-3.5 w-3.5" /> <span className="font-medium text-foreground">{reg.studentName}</span></p>
+      <p className="flex items-center gap-2"><UserCheck className="h-3.5 w-3.5" /> <span className="font-medium text-foreground">{reg.guidername}</span></p>
+    </div>
+  </article>
+);
+
 const Section = ({ title, icon: Icon, items, showRegister }: { title: string; icon: any; items: LiveEvent[]; showRegister: boolean }) => (
   <section className="mt-10">
     <div className="flex items-center gap-3 mb-4">
@@ -91,6 +117,53 @@ const Section = ({ title, icon: Icon, items, showRegister }: { title: string; ic
       </div>
     )}
   </section>
+);
+
+const PreFestSection = () => (
+  <>
+    <section className="mt-10">
+      <div className="flex items-center gap-3 mb-4">
+        <div className="h-9 w-9 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow">
+          <Users className="h-4 w-4 text-primary-foreground" />
+        </div>
+        <h2 className="text-2xl font-bold">Student Registrations</h2>
+        <span className="text-sm text-muted-foreground">({sampleRegistrations.length})</span>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {sampleRegistrations.map((reg, i) => <RegistrationCard key={reg.id} reg={reg} index={i} />)}
+      </div>
+    </section>
+
+    <section className="mt-10">
+      <div className="flex items-center gap-3 mb-4">
+        <div className="h-9 w-9 rounded-xl bg-gradient-primary flex items-center justify-center shadow-glow">
+          <Music className="h-4 w-4 text-primary-foreground" />
+        </div>
+        <h2 className="text-2xl font-bold">Event Categories</h2>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          { title: "Songs", count: sampleRegistrations.filter(r => r.eventType === "song").length, icon: "🎵" },
+          { title: "Dances", count: sampleRegistrations.filter(r => r.eventType === "dance").length, icon: "💃" },
+          { title: "Total Participants", count: sampleRegistrations.length, icon: "👥" },
+        ].map((cat, i) => (
+          <div
+            key={cat.title}
+            className="glass-strong rounded-2xl p-5 hover-lift animate-scale-in shadow-soft"
+            style={{ animationDelay: `${i * 80}ms` }}
+          >
+            <div className="flex items-center gap-3 mb-3">
+              <div className="text-3xl">{cat.icon}</div>
+              <div>
+                <p className="text-sm text-muted-foreground">{cat.title}</p>
+                <p className="text-2xl font-bold">{cat.count}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </>
 );
 
 const Index = () => {
@@ -156,9 +229,16 @@ const Index = () => {
         ))}
       </section>
 
-      {liveMode && <Section title="Ongoing Events" icon={TrendingUp} items={live} showRegister={false} />}
-      <Section title="Upcoming Events" icon={Calendar} items={upcoming} showRegister={isPreFest} />
-      {liveMode && <Section title="Completed" icon={CheckCircle2} items={completed} showRegister={false} />}
+      {/* Pre-Fest or Live Mode Content */}
+      {isPreFest ? (
+        <PreFestSection />
+      ) : (
+        <>
+          {liveMode && <Section title="Ongoing Events" icon={TrendingUp} items={live} showRegister={false} />}
+          <Section title="Upcoming Events" icon={Calendar} items={upcoming} showRegister={isPreFest} />
+          {liveMode && <Section title="Completed" icon={CheckCircle2} items={completed} showRegister={false} />}
+        </>
+      )}
     </Layout>
   );
 };

@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { Home, CalendarPlus, BarChart3, QrCode, ScanLine, Settings, Sparkles, Moon, Sun, Menu, X, Map, Radio, CalendarClock } from "lucide-react";
+import { Home, CalendarPlus, BarChart3, QrCode, ScanLine, Settings, Sparkles, Moon, Sun, Menu, X, Map, Radio, CalendarClock, MessageSquare, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useFestMode } from "@/contexts/FestModeContext";
@@ -12,6 +12,8 @@ const allLinks = [
   { to: "/poll", label: "Live Poll", icon: BarChart3, modes: ["pre-fest", "live"] as const },
   { to: "/qr-pass", label: "QR Pass", icon: QrCode, modes: ["pre-fest", "live"] as const },
   { to: "/scan", label: "Scan", icon: ScanLine, modes: ["live"] as const },
+  { to: "/attendance", label: "Attendance", icon: CheckCircle2, modes: ["pre-fest", "live"] as const },
+  { to: "/complaints", label: "Complaints", icon: MessageSquare, modes: ["pre-fest", "live"] as const },
   { to: "/admin", label: "Admin", icon: Settings, modes: ["pre-fest", "live"] as const },
 ];
 
